@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'widgets/notification_widget.dart';
+import '../widgets/custom_info.dart';
 
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
@@ -12,6 +12,13 @@ class NotificationScreen extends StatelessWidget {
     'Ana Reyes',
     'Paolo Lim',
     'Bea Garcia',
+  ];
+  static const avatars = [
+    'assets/images/mika_cruz.jpeg',
+    'https://i.pravatar.cc/150?img=11',
+    '',
+    '',
+    '',
   ];
   static const posts = [
     'Weekend market',
@@ -37,10 +44,11 @@ class NotificationScreen extends StatelessWidget {
           separatorBuilder: (_, _) => const Divider(height: 1),
           itemBuilder: (context, index) {
             final seen = read.value.contains(index);
-            return NotificationWidget(
+            return CustomInfo(
               name: names[index % names.length],
               post: posts[index ~/ names.length],
               description: actions[index % actions.length],
+              avatarImage: avatars[index % names.length],
               seen: seen,
               onToggle: () {
                 final updated = {...read.value};

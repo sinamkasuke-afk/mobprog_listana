@@ -1,17 +1,20 @@
 import 'package:flutter/material.dart';
 
-class NotificationWidget extends StatelessWidget {
-  const NotificationWidget({
+import 'content_image.dart';
+
+class CustomInfo extends StatelessWidget {
+  const CustomInfo({
     super.key,
     required this.name,
     required this.post,
     required this.description,
-    required this.seen,
-    required this.onToggle,
+    this.avatarImage = '',
+    this.seen = true,
+    this.onToggle,
   });
-  final String name, post, description;
+  final String name, post, description, avatarImage;
   final bool seen;
-  final VoidCallback onToggle;
+  final VoidCallback? onToggle;
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
@@ -19,7 +22,7 @@ class NotificationWidget extends StatelessWidget {
       tileColor: seen
           ? colors.surface
           : colors.primaryContainer.withValues(alpha: 0.32),
-      leading: const CircleAvatar(child: Icon(Icons.person)),
+      leading: ContentImage(avatarImage, avatar: true),
       title: Text(
         name,
         style: TextStyle(
@@ -29,23 +32,25 @@ class NotificationWidget extends StatelessWidget {
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Post: $post'),
+          Text(onToggle == null ? post : 'Post: $post'),
           Text(
             description,
             style: const TextStyle(fontStyle: FontStyle.italic),
           ),
         ],
       ),
-      trailing: PopupMenuButton<bool>(
-        icon: const Icon(Icons.more_horiz),
-        onSelected: (_) => onToggle(),
-        itemBuilder: (_) => [
-          PopupMenuItem(
-            value: true,
-            child: Text(seen ? 'Mark as unread' : 'Mark as read'),
-          ),
-        ],
-      ),
+      trailing: onToggle == null
+          ? null
+          : PopupMenuButton<bool>(
+              icon: const Icon(Icons.more_horiz),
+              onSelected: (_) => onToggle?.call(),
+              itemBuilder: (_) => [
+                PopupMenuItem(
+                  value: true,
+                  child: Text(seen ? 'Mark as unread' : 'Mark as read'),
+                ),
+              ],
+            ),
     );
   }
 }

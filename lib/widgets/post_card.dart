@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-class NewsfeedCard extends StatefulWidget {
-  const NewsfeedCard({
+import 'content_image.dart';
+
+class PostCard extends StatefulWidget {
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -22,10 +24,10 @@ class NewsfeedCard extends StatefulWidget {
   final String? imageUrl;
 
   @override
-  State<NewsfeedCard> createState() => _NewsfeedCardState();
+  State<PostCard> createState() => _PostCardState();
 }
 
-class _NewsfeedCardState extends State<NewsfeedCard>
+class _PostCardState extends State<PostCard>
     with AutomaticKeepAliveClientMixin {
   Future<void> sharePost(BuildContext context) async {
     await Clipboard.setData(
@@ -53,30 +55,13 @@ class _NewsfeedCardState extends State<NewsfeedCard>
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    final photo = widget.imageUrl;
-    final avatarUrl = widget.avatarUrl;
-    final ImageProvider avatar = avatarUrl.startsWith('assets/')
-        ? AssetImage(avatarUrl)
-        : NetworkImage(avatarUrl);
-
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ListTile(
-            leading: avatarUrl.isEmpty
-                ? const CircleAvatar(child: Icon(Icons.person))
-                : ClipOval(
-                    child: Image(
-                      image: avatar,
-                      width: 40,
-                      height: 40,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, _, _) =>
-                          const CircleAvatar(child: Icon(Icons.person)),
-                    ),
-                  ),
+            leading: ContentImage(widget.avatarUrl, avatar: true),
             title: Text(widget.userName),
             subtitle: Text(widget.date),
           ),
@@ -84,18 +69,8 @@ class _NewsfeedCardState extends State<NewsfeedCard>
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Text(widget.postContent),
           ),
-          if (widget.hasImage && photo != null)
-            Image.asset(
-              photo,
-              width: double.infinity,
-              fit: BoxFit.cover,
-              errorBuilder: (_, _, _) => const SizedBox.shrink(),
-            ),
-          if (widget.hasImage && photo == null)
-            const Padding(
-              padding: EdgeInsets.all(12),
-              child: AspectRatio(aspectRatio: 1.5, child: Placeholder()),
-            ),
+          if (widget.hasImage)
+            AspectRatio(aspectRatio: 1.5, child: ContentImage(widget.imageUrl)),
           Wrap(
             children: [
               TextButton.icon(

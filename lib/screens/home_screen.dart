@@ -4,7 +4,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart';
-import 'widgets/custom_text.dart';
+import '../widgets/custom_text.dart';
+import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -30,7 +31,7 @@ class _HomeScreenState extends State<HomeScreen> {
         shadowColor: appSurface,
         elevation: 2,
         title: CustomText(
-          text: const [appName, 'Notifications', 'Profile'][_selectedIndex],
+          text: const [appName, 'Notifications', profileName][_selectedIndex],
           fontSize: ScreenUtil().setSp(25),
           color: appPrimary,
           fontWeight: FontWeight.w700,
@@ -41,17 +42,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: const [
           NewsFeedScreen(showAppBar: false),
           NotificationScreen(),
-          Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                CircleAvatar(child: Icon(Icons.person)),
-                SizedBox(height: 12),
-                Text('Listana'),
-                Text('Tambayan member'),
-              ],
-            ),
-          ),
+          ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {

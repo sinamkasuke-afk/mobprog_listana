@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 class NewsFeedScreen extends StatelessWidget {
   const NewsFeedScreen({super.key, this.showAppBar = true});
@@ -10,14 +10,14 @@ class NewsFeedScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const posts = [
-      NewsfeedCard(
+      PostCard(
         userName: 'Steve Rogers',
         postContent: 'I can do this all day! #AvengersAssemble',
         date: '2 hours ago',
         numLikes: 10,
         avatarUrl: 'https://i.pravatar.cc/150?img=12',
       ),
-      NewsfeedCard(
+      PostCard(
         userName: 'Baby M',
         postContent: 'my father died today #Exciting',
         date: 'December 1, 2023',
@@ -26,7 +26,7 @@ class NewsFeedScreen extends StatelessWidget {
         avatarUrl: 'assets/images/bombom.jpg',
         imageUrl: 'assets/images/ube_latte.jpg',
       ),
-      NewsfeedCard(
+      PostCard(
         userName: 'kitty D',
         postContent: 'Cute langf.',
         date: 'November 24, 2026',
@@ -35,7 +35,7 @@ class NewsFeedScreen extends StatelessWidget {
         hasImage: true,
         imageUrl: 'assets/images/mika_cruz.jpeg',
       ),
-      NewsfeedCard(
+      PostCard(
         userName: 'Luis Santos',
         postContent: 'Found a quiet corner in the library.',
         date: 'November 23, 2026',
@@ -43,7 +43,7 @@ class NewsFeedScreen extends StatelessWidget {
         avatarUrl: '',
         hasImage: false,
       ),
-      NewsfeedCard(
+      PostCard(
         userName: 'Ana Reyes',
         postContent: 'Who is joining the campus fun run?',
         date: 'November 22, 2026',
@@ -51,7 +51,7 @@ class NewsFeedScreen extends StatelessWidget {
         avatarUrl: '',
         hasImage: false,
       ),
-      NewsfeedCard(
+      PostCard(
         userName: 'Paolo Lim',
         postContent: 'The courtyard after the rain.',
         date: 'November 21, 2026',
@@ -59,7 +59,7 @@ class NewsFeedScreen extends StatelessWidget {
         avatarUrl: '',
         hasImage: true,
       ),
-      NewsfeedCard(
+      PostCard(
         userName: 'Bea Garcia',
         postContent: 'Our study group finally cracked the last problem!',
         date: 'November 20, 2026',
@@ -67,7 +67,7 @@ class NewsFeedScreen extends StatelessWidget {
         avatarUrl: '',
         hasImage: false,
       ),
-      NewsfeedCard(
+      PostCard(
         userName: 'Nico Tan',
         postContent: 'First batch of pandesal is ready.',
         date: 'November 19, 2026',
@@ -75,7 +75,7 @@ class NewsFeedScreen extends StatelessWidget {
         avatarUrl: '',
         hasImage: false,
       ),
-      NewsfeedCard(
+      PostCard(
         userName: 'Ella Ramos',
         postContent: 'Sunset practice with the photography club.',
         date: 'November 18, 2026',
@@ -83,7 +83,7 @@ class NewsFeedScreen extends StatelessWidget {
         avatarUrl: '',
         hasImage: true,
       ),
-      NewsfeedCard(
+      PostCard(
         userName: 'Sam Flores',
         postContent: 'See you at the weekend market!',
         date: 'November 17, 2026',
