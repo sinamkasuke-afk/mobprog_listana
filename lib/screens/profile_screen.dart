@@ -17,8 +17,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   bool following = false;
 
   static const cover = 'https://picsum.photos/seed/profile_cover/800/400';
-  static const avatar =
-      'https://api.dicebear.com/9.x/avataaars/png?seed=Listana';
+  static const avatar = 'assets/images/profile_avatar.png';
   static const photos = [
     'assets/images/ube_latte.jpg',
     'assets/images/mika_cruz.jpeg',
@@ -109,6 +108,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     key: const PageStorageKey('profile-posts'),
                     padding: EdgeInsets.zero,
                     children: const [
+                      PostCard(
+                        userName: profileName,
+                        postContent: 'blehh',
+                        date: 'Today',
+                        numLikes: 0,
+                        avatarUrl: avatar,
+                        hasImage: true,
+                        imageUrl: 'assets/images/blehh.png',
+                      ),
                       PostCard(
                         userName: profileName,
                         postContent: 'Working on my Tambayan profile today.',

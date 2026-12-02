@@ -25,10 +25,11 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.descendant(of: find.byType(BottomNavigationBar), matching: find.byIcon(Icons.person)));
     await tester.pumpAndSettle();
-    expect(find.text('Working on my Tambayan profile today.'), findsOneWidget);
+    expect(find.text('blehh'), findsOneWidget);
+    expect(find.image(const AssetImage('assets/images/blehh.png')), findsOneWidget);
     await tester.tap(find.text('Follow'));
     await tester.pumpAndSettle();
-    expect(find.text('249 followers · 96 following'), findsOneWidget);
+    expect(find.text('19093 followers · 96 following'), findsOneWidget);
     await tester.tap(find.text('About'));
     await tester.pumpAndSettle();
     expect(find.text('About me'), findsOneWidget);
